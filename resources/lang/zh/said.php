@@ -1,0 +1,30 @@
+<?php
+
+// Mails, and the note of the extension News.
+return [
+    'subject_planned' => '已计划维护：:title',
+    'subject_moved' => '计划维护更改了时间：:title',
+    'subject_off' => '计划维护已取消：:title',
+    'subject_over' => '计划维护已结束：:title',
+    'subject_trouble' => '计划维护需要你处理：:title',
+    'subject_waits' => '计划维护正在等你：:title',
+    'subject_still' => '计划维护仍在等你：:title',
+    'subject_still_quiet' => '计划维护仍在等你：:title',
+    'subject_missed' => '计划维护没有开始：:title',
+    'subject_overlap' => '计划维护没有开始：:title',
+    'planned' => '从 :start 到大约 :end。这段时间服务器可能会关闭。',
+    'moved' => '现在改为从 :start 到大约 :end。',
+    'off' => '维护不再进行，或已提前结束。被停止的服务器已重新启动。',
+    'over' => '一切都已完成。',
+    'trouble' => '它无法自行继续。页面上会显示进行到哪里以及你能做什么。',
+    'waits' => '已到达需要等你的那一步。',
+    'still' => '它已经等了一天，没有你不会继续。',
+    'still_quiet' => '它已经等了一天，没有你不会继续。在此之前，相关服务器的定时任务会暂缓执行。',
+    'missed' => '面板没能按时开始，已经过去半个多小时。由你决定现在是否开始。',
+    'overlap' => '其中一台服务器上还有其他维护在进行。由你决定结束后是否开始。',
+    'servers' => '涉及：:list',
+    'more' => '你的其他服务器：:count',
+    'open' => '查看',
+    'news_title' => '计划维护',
+    'news' => '这台服务器已计划维护。这段时间它可能会关闭。',
+];

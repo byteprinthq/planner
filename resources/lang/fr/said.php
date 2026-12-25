@@ -1,0 +1,30 @@
+<?php
+
+// Mails, and the note of the extension News.
+return [
+    'subject_planned' => 'Travaux prévus : :title',
+    'subject_moved' => "Les travaux prévus changent d'heure : :title",
+    'subject_off' => 'Travaux prévus annulés : :title',
+    'subject_over' => 'Travaux prévus terminés : :title',
+    'subject_trouble' => 'Des travaux prévus ont besoin de toi : :title',
+    'subject_waits' => "Des travaux prévus t'attendent : :title",
+    'subject_still' => 'Des travaux prévus t\'attendent toujours : :title',
+    'subject_still_quiet' => 'Des travaux prévus t\'attendent toujours : :title',
+    'subject_missed' => "Des travaux prévus n'ont pas commencé : :title",
+    'subject_overlap' => "Des travaux prévus n'ont pas commencé : :title",
+    'planned' => 'De :start à environ :end. Le serveur peut être éteint pendant ce temps.',
+    'moved' => "C'est maintenant de :start à environ :end.",
+    'off' => "Ils n'ont pas lieu ou ont été arrêtés plus tôt. Les serveurs qu'ils avaient arrêtés ont été redémarrés.",
+    'over' => 'Tout est fait.',
+    'trouble' => 'Ça ne peut pas continuer tout seul. La page montre où ça en est et ce que tu peux faire.',
+    'waits' => "L'étape où l'on t'attend est atteinte.",
+    'still' => 'Ils attendent depuis un jour et n\'avancent pas sans toi.',
+    'still_quiet' => 'Ils attendent depuis un jour et n\'avancent pas sans toi. D\'ici là, les planifications de leurs serveurs sont retenues.',
+    'missed' => "Le panel n'a pas pu les commencer à l'heure, et plus d'une demi-heure est passée. À toi de décider s'ils commencent maintenant.",
+    'overlap' => "D'autres travaux sont encore en cours sur l'un de ces serveurs. À toi de décider s'ils commencent après.",
+    'servers' => "Il s'agit de : :list",
+    'more' => "D'autres serveurs à toi : :count",
+    'open' => 'Regarder',
+    'news_title' => 'Maintenance prévue',
+    'news' => 'Des travaux sont prévus pour ce serveur. Il peut être éteint pendant ce temps.',
+];

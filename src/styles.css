@@ -1,0 +1,1071 @@
+/* Your classes start with plnr- so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(plnr);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(plnr);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* The quiet colour of the panel is too weak on its cards for small text. */
+.plnr-page,
+.plnr-form,
+.plnr-rows,
+.plnr-quiet {
+    --plnr-quiet: color-mix(in oklab, var(--muted-foreground) 20%, var(--foreground));
+}
+
+/* The panel writes buttons, titles and labels in capitals. Here they are in normal letters. */
+.plnr-page :is(h1, h2, h3, h4, header, button, a, label, legend, summary, [data-slot]),
+.plnr-dialog :is(h1, h2, h3, h4, header, button, a, label, legend, summary, [data-slot]),
+.plnr-turn {
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* The parts of the page */
+.plnr-page,
+.plnr-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+.plnr-page {
+    animation: plnr-in 160ms ease-out;
+}
+.plnr-in {
+    animation: plnr-in 160ms ease-out;
+}
+.plnr-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.plnr-head h1 {
+    color: var(--foreground);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    outline: none;
+    overflow-wrap: anywhere;
+}
+.plnr-head .plnr-sentence {
+    font-size: 1.0625rem;
+}
+.plnr-back {
+    display: inline-flex;
+    align-items: center;
+    align-self: start;
+    gap: 0.25rem;
+    min-height: 2.5rem;
+    color: var(--plnr-quiet, var(--foreground));
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: color 140ms ease-out;
+}
+.plnr-back:hover {
+    color: var(--foreground);
+}
+.plnr-back svg {
+    width: 1rem;
+    height: 1rem;
+}
+/* Turned by `scale`, as an extension for languages does it: two different ways would turn an arrow back again. */
+[dir='rtl'] .plnr-back svg {
+    scale: -1 1;
+}
+.plnr-acts,
+.plnr-ends {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+.plnr-ends {
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+.plnr-save {
+    margin-top: 0;
+}
+
+/* Text */
+.plnr-sentence {
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+.plnr-word {
+    color: color-mix(in oklab, var(--primary) 20%, var(--foreground));
+    font-weight: 600;
+}
+.plnr-quiet,
+.plnr-wrong,
+.plnr-none,
+.plnr-stopped,
+.plnr-label {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.plnr-quiet,
+.plnr-none {
+    color: var(--plnr-quiet, var(--foreground));
+}
+.plnr-wrong {
+    color: color-mix(in oklab, var(--destructive) 25%, var(--foreground));
+}
+.plnr-label {
+    color: var(--foreground);
+    font-weight: 500;
+}
+.plnr-none {
+    padding-block: 0.75rem;
+}
+.plnr-stopped {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    color: var(--foreground);
+}
+.plnr-code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+}
+.plnr-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.plnr-link {
+    min-height: 2.5rem;
+    color: color-mix(in oklab, var(--primary) 20%, var(--foreground));
+    font-size: 0.875rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.plnr-waiting {
+    display: flex;
+    justify-content: center;
+    padding-block: 3rem;
+}
+.plnr-problem {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.75rem;
+}
+.plnr-dot {
+    display: inline-block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--muted-foreground);
+}
+.plnr-dot-good {
+    background: var(--success, #3fa66a);
+}
+.plnr-dot-bad {
+    background: var(--destructive);
+}
+.plnr-dot-warn {
+    background: var(--warning, #d59b36);
+}
+.plnr-dot-busy {
+    background: var(--primary);
+    animation: plnr-busy 1.2s ease-in-out infinite alternate;
+}
+.plnr-dot-off {
+    background: none;
+    box-shadow: inset 0 0 0 1.5px var(--muted-foreground);
+}
+
+/* A button that is only its sign */
+.plnr-plain {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    color: var(--plnr-quiet, var(--foreground));
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.plnr-plain svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+}
+.plnr-plain:hover {
+    color: var(--foreground);
+}
+.plnr-plain:active {
+    transform: scale(0.92);
+}
+.plnr-plain:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* One or several of a few */
+.plnr-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.plnr-picks button {
+    min-height: 2.5rem;
+    max-width: 100%;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--card);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+.plnr-picks button:hover:not(:disabled) {
+    border-color: var(--plnr-quiet, var(--foreground));
+}
+.plnr-picks button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+.plnr-picks button[data-on] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.plnr-picks button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.plnr-back:focus-visible,
+.plnr-link:focus-visible,
+.plnr-plain:focus-visible,
+.plnr-picks button:focus-visible,
+.plnr-how > summary:focus-visible,
+.plnr-run summary:focus-visible,
+.plnr-long:focus-visible {
+    border-radius: 0.375rem;
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+}
+
+/* The heading of a dialog is as wide as the dialog, so that right to left begins at the right. */
+.plnr-turn {
+    display: block;
+    width: 100%;
+    text-align: start;
+}
+.plnr-risk {
+    display: block;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+/* Lists */
+.plnr-rows {
+    display: flex;
+    flex-direction: column;
+}
+.plnr-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    min-height: 3rem;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--border);
+}
+.plnr-row:last-child {
+    border-bottom: 0;
+}
+.plnr-rule {
+    align-items: start;
+}
+.plnr-state {
+    min-width: 3rem;
+    padding-top: 0.125rem;
+}
+.plnr-row-text {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+.plnr-row-name {
+    color: var(--foreground);
+    font-size: 1rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.plnr-rule[data-off] .plnr-row-name,
+.plnr-rule[data-off] .plnr-sentence,
+.plnr-rule[data-off] .plnr-word,
+.plnr-row-times {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1.25rem;
+    font-variant-numeric: tabular-nums;
+}
+.plnr-row-acts {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.25rem;
+}
+.plnr-row-acts > button:first-child:not(.plnr-plain) {
+    min-height: 2.5rem;
+}
+.plnr-long {
+    max-height: 22rem;
+    overflow-y: auto;
+}
+@media (max-width: 640px) {
+    .plnr-word:is(a, button) {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.5rem;
+    }
+    .plnr-rule {
+        flex-wrap: wrap;
+    }
+    .plnr-rule .plnr-row-text {
+        flex-basis: calc(100% - 5rem);
+    }
+    .plnr-rule .plnr-row-acts {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* Ready ones */
+.plnr-acts button,
+.plnr-ends button,
+.plnr-step > div > button {
+    min-height: 2.5rem;
+}
+
+/* The form */
+.plnr-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+}
+.plnr-field > label {
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+.plnr-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    align-items: start;
+    gap: 1rem;
+    width: 100%;
+}
+.plnr-fields > .plnr-field-wide {
+    grid-column: span 2;
+}
+@media (max-width: 640px) {
+    .plnr-fields > .plnr-field-wide {
+        grid-column: auto;
+    }
+}
+.plnr-times {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+}
+.plnr-time {
+    display: inline-flex;
+    align-items: center;
+}
+.plnr-time input {
+    width: 8.5rem;
+}
+.plnr-next {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    transition: opacity 140ms ease-out;
+}
+.plnr-next[aria-busy='true'] {
+    opacity: 0.6;
+}
+.plnr-next ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    min-height: 1.25rem;
+    color: var(--plnr-quiet, var(--foreground));
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+.plnr-option {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+.plnr-zone {
+    max-width: 24rem;
+}
+.plnr-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.plnr-step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    animation: plnr-in 160ms ease-out;
+}
+.plnr-step[data-bad] {
+    border-color: var(--destructive);
+}
+.plnr-step-head {
+    display: flex;
+    align-items: center;
+}
+.plnr-step-head h3 {
+    flex: 1;
+    min-width: 0;
+    color: var(--foreground);
+    font-weight: 600;
+}
+.plnr-step-number {
+    min-width: 1.5rem;
+    color: var(--plnr-quiet, var(--foreground));
+    font-variant-numeric: tabular-nums;
+}
+.plnr-step-head .plnr-plain:last-child {
+    margin-inline-end: -0.625rem;
+}
+.plnr-add {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.plnr-how > summary {
+    width: fit-content;
+    min-height: 2.5rem;
+    padding-block: 0.5rem;
+    color: var(--plnr-quiet, var(--foreground));
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+.plnr-steps-done {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding-top: 0.75rem;
+}
+.plnr-steps-done > li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+}
+.plnr-steps-done > li > div {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.plnr-took {
+    margin-inline-start: 0.625rem;
+    font-variant-numeric: tabular-nums;
+}
+.plnr-run {
+    display: flex;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+.plnr-run:last-child {
+    border-bottom: 0;
+}
+.plnr-run > details {
+    flex: 1 1 16rem;
+    min-width: 0;
+}
+.plnr-run summary {
+    display: flex;
+    align-items: start;
+    gap: 1rem;
+    cursor: pointer;
+    list-style: none;
+}
+.plnr-run summary > span {
+    flex: 1;
+    min-width: 0;
+}
+.plnr-run summary > svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.25rem;
+    color: var(--plnr-quiet, var(--foreground));
+    transition: transform 160ms ease-out;
+}
+.plnr-run details[open] > summary > svg {
+    transform: rotate(180deg);
+}
+.plnr-steps-done p::first-letter {
+    text-transform: uppercase;
+}
+.plnr-run summary::-webkit-details-marker {
+    display: none;
+}
+.plnr-run .plnr-steps-done {
+    padding-inline-start: 1.125rem;
+}
+.plnr-run-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.125rem 0.625rem;
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+}
+.plnr-run-status {
+    font-weight: 600;
+}
+.plnr-run-why {
+    display: block;
+    padding-inline-start: 1.125rem;
+}
+.plnr-run > .plnr-run-why {
+    width: 100%;
+    margin-top: -0.625rem;
+}
+
+@keyframes plnr-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+@keyframes plnr-busy {
+    to {
+        opacity: 0.35;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .plnr-page,
+    .plnr-in,
+    .plnr-step,
+    .plnr-dot-busy,
+    .plnr-back,
+    .plnr-plain,
+    .plnr-next,
+    .plnr-run summary > svg,
+    .plnr-picks button {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Tabs */
+.plnr-tabs {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+}
+.plnr-tab {
+    flex: none;
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+    border-bottom: 2px solid transparent;
+    color: var(--plnr-quiet);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 140ms ease-out, border-color 140ms ease-out;
+}
+.plnr-tab:hover,
+.plnr-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.plnr-tab[aria-selected='true'] {
+    border-color: var(--primary);
+}
+:is(.plnr-tab, .plnr-entry, .plnr-block, .plnr-date, .plnr-more, .plnr-word, .plnr-hours-day):focus-visible {
+    border-radius: 0.375rem;
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+.plnr-sheet {
+    max-width: 56rem;
+}
+.plnr-numbers {
+    font-variant-numeric: tabular-nums;
+}
+.plnr-lines {
+    white-space: pre-line;
+}
+.plnr-dot-save {
+    background: var(--primary);
+}
+.plnr-dot-work {
+    background: var(--foreground);
+}
+button.plnr-word {
+    cursor: pointer;
+}
+.plnr-word:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.plnr-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1.25rem;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+.plnr-facts dt {
+    color: color-mix(in oklab, var(--muted-foreground) 20%, var(--foreground));
+}
+.plnr-pair {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+.plnr-pair input {
+    width: 5rem;
+}
+.plnr-work {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* The calendar */
+.plnr-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+}
+.plnr-bar-move {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+}
+.plnr-bar-span {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+}
+.plnr-bar h2 {
+    min-width: 0;
+    color: var(--foreground);
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+[dir='rtl'] .plnr-bar-move svg {
+    scale: -1 1;
+}
+.plnr-under {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.plnr-under .plnr-zone {
+    flex: 1 1 14rem;
+}
+.plnr-clashes h2 {
+    color: var(--foreground);
+    font-weight: 600;
+}
+.plnr-clashes li {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 0.375rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+.plnr-clashes li button {
+    min-height: 2.5rem;
+}
+.plnr-days {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+.plnr-days h3 {
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+.plnr-entry {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    width: 100%;
+    min-width: 0;
+    color: var(--foreground);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-align: start;
+    cursor: pointer;
+}
+.plnr-entry-wide {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem 0.625rem;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+}
+.plnr-entry-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    unicode-bidi: isolate;
+}
+.plnr-entry-wide .plnr-entry-title {
+    font-weight: 500;
+}
+.plnr-entry:hover .plnr-entry-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+[data-out] .plnr-entry-title,
+.plnr-line[data-out] .plnr-line-text {
+    text-decoration: line-through;
+}
+.plnr-month {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+.plnr-month th {
+    padding: 0.375rem;
+    color: color-mix(in oklab, var(--muted-foreground) 20%, var(--foreground));
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-align: start;
+}
+.plnr-month td {
+    height: 6.5rem;
+    padding: 0.25rem 0.375rem;
+    border: 1px solid var(--border);
+    vertical-align: top;
+}
+.plnr-month td[data-other] {
+    opacity: 0.55;
+}
+.plnr-month td[data-today] {
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.plnr-date {
+    min-width: 2rem;
+    min-height: 1.75rem;
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    text-align: start;
+    cursor: pointer;
+}
+.plnr-more {
+    min-height: 1.5rem;
+    color: color-mix(in oklab, var(--primary) 20%, var(--foreground));
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+.plnr-few {
+    display: none;
+}
+.plnr-counts {
+    display: flex;
+    flex-direction: column;
+    color: var(--foreground);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+}
+.plnr-counts b {
+    font-weight: 600;
+}
+.plnr-hours {
+    display: grid;
+}
+.plnr-hours-day {
+    min-height: 2.5rem;
+    padding-inline: 0.375rem;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    text-align: start;
+    cursor: pointer;
+}
+.plnr-hours-day[data-today] {
+    font-weight: 700;
+    box-shadow: inset 0 -2px 0 var(--primary);
+}
+.plnr-scale {
+    position: relative;
+}
+.plnr-scale span {
+    position: absolute;
+    inset-inline-start: 0;
+    transform: translateY(-50%);
+    color: color-mix(in oklab, var(--muted-foreground) 20%, var(--foreground));
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+}
+.plnr-column {
+    position: relative;
+    min-width: 0;
+    border-inline-start: 1px solid var(--border);
+    border-block: 1px solid var(--border);
+}
+.plnr-hour {
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+    background: var(--border);
+    pointer-events: none;
+}
+.plnr-block {
+    position: absolute;
+    z-index: 1;
+    overflow: hidden;
+    padding: 0.125rem 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--card);
+    color: var(--foreground);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 140ms ease-out;
+}
+/* The name is cut at its own end, also a name in another direction than the page. */
+.plnr-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.25rem;
+}
+.plnr-block .plnr-dot {
+    margin-block-start: 0.3125rem;
+}
+.plnr-block .plnr-entry-title {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* The panel leaves the space beside its sign on the left side only. */
+[dir='rtl'] .plnr-clashes {
+    margin-inline-start: 0.75rem;
+}
+/* No room for a name: the dot and the time. The name is read out, and shown on hover, on focus and after a press. */
+.plnr-block[data-tiny] {
+    justify-content: center;
+    gap: 0.125rem;
+    padding-inline: 0.0625rem;
+    font-size: 0.625rem;
+}
+.plnr-block[data-tiny] .plnr-dot {
+    flex: none;
+    width: 0.375rem;
+    height: 0.375rem;
+}
+.plnr-block-more {
+    justify-content: center;
+    color: color-mix(in oklab, var(--primary) 20%, var(--foreground));
+}
+.plnr-block[data-tiny]:focus-visible {
+    z-index: 4;
+    overflow: visible;
+}
+.plnr-block[data-tiny]:focus-visible .plnr-hidden {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    width: max-content;
+    max-width: 12rem;
+    height: auto;
+    margin: 0;
+    padding: 0.125rem 0.375rem;
+    clip: auto;
+    clip-path: none;
+    overflow: visible;
+    white-space: normal;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--card);
+    font-size: 0.75rem;
+}
+/* The warning is the frame and the sign; what is inside stands on the same surface as the boxes beside it. */
+/* Named twice: a look of the panel colours the edge of every card. */
+.plnr-clash-card > [data-ui='card'][data-part='root'] {
+    border: 1px solid var(--warning, #d59b36);
+}
+.plnr-clashes h2 > svg {
+    display: inline;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-inline-end: 0.5rem;
+    vertical-align: -0.1875rem;
+    color: var(--warning, #d59b36);
+}
+.plnr-block:hover {
+    z-index: 2;
+    border-color: var(--foreground);
+}
+.plnr-block[data-clash] {
+    border-color: var(--warning, #d59b36);
+}
+.plnr-now {
+    position: absolute;
+    z-index: 3;
+    inset-inline: 0;
+    height: 2px;
+    background: var(--primary);
+    pointer-events: none;
+}
+
+/* The hours of the machines */
+.plnr-week {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+}
+.plnr-week h3 {
+    color: var(--foreground);
+    font-weight: 600;
+}
+.plnr-heat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.plnr-heat-row {
+    display: grid;
+    grid-template-columns: 2.75rem repeat(24, minmax(0, 1fr));
+    gap: 2px;
+}
+.plnr-heat-row > span,
+.plnr-heat-row > b {
+    color: color-mix(in oklab, var(--muted-foreground) 20%, var(--foreground));
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+.plnr-heat-foot > b {
+    grid-column: span 6;
+}
+.plnr-heat-row > i {
+    height: 1.25rem;
+    border-radius: 0.1875rem;
+    background: color-mix(in oklab, var(--primary) var(--plnr-share), transparent);
+    box-shadow: inset 0 0 0 1px var(--border);
+}
+.plnr-heat-row > i[data-full] {
+    background: var(--destructive);
+}
+.plnr-peaks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+}
+.plnr-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.125rem 1rem;
+    min-height: 2.75rem;
+    padding-block: 0.625rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+}
+.plnr-line:last-child {
+    border-bottom: 0;
+}
+.plnr-line-text {
+    flex: 1 1 14rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.plnr-chosen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    color: var(--foreground);
+    font-size: 0.875rem;
+}
+.plnr-chosen li {
+    display: inline-flex;
+    align-items: center;
+    padding-inline-start: 0.75rem;
+    border: 1px solid var(--primary);
+    border-radius: 0.5rem;
+}
+@media (max-width: 720px) {
+    .plnr-month td {
+        height: 3.75rem;
+        padding: 0.125rem;
+    }
+    .plnr-cell,
+    .plnr-counts-word {
+        display: none;
+    }
+    .plnr-date {
+        width: 100%;
+        min-height: 2.5rem;
+        text-align: center;
+    }
+    .plnr-few {
+        display: block;
+        color: color-mix(in oklab, var(--muted-foreground) 20%, var(--foreground));
+        font-size: 0.75rem;
+        text-align: center;
+    }
+    .plnr-ends > button,
+    .plnr-ends > a {
+        flex: 1 1 auto;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .plnr-tab,
+    .plnr-block {
+        transition: none !important;
+    }
+}

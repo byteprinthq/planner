@@ -1,0 +1,30 @@
+<?php
+
+// Mails, and the note of the extension News.
+return [
+    'subject_planned' => 'Work is planned: :title',
+    'subject_moved' => 'Planned work has another time: :title',
+    'subject_off' => 'Planned work was called off: :title',
+    'subject_over' => 'Planned work is over: :title',
+    'subject_trouble' => 'Planned work needs you: :title',
+    'subject_waits' => 'Planned work waits for you: :title',
+    'subject_still' => 'Planned work still waits for you: :title',
+    'subject_still_quiet' => 'Planned work still waits for you: :title',
+    'subject_missed' => 'Planned work has not begun: :title',
+    'subject_overlap' => 'Planned work has not begun: :title',
+    'planned' => 'From :start until about :end. The server can be off during that time.',
+    'moved' => 'It is now from :start until about :end.',
+    'off' => 'It does not take place, or was ended early. Servers that it had stopped were started again.',
+    'over' => 'Everything is done.',
+    'trouble' => 'It cannot go on by itself. The page shows where it stands and what you can do.',
+    'waits' => 'It has reached the step at which it waits for you.',
+    'still' => 'It has been waiting for a day and goes no further without you.',
+    'still_quiet' => 'It has been waiting for a day and goes no further without you. Until then the schedules of its servers are held back.',
+    'missed' => 'The panel could not begin it at its time, and more than half an hour has gone by. You decide whether it begins now.',
+    'overlap' => 'Other work on one of these servers is still going on. You decide whether it begins when that is over.',
+    'servers' => 'It is about: :list',
+    'more' => 'More servers of yours: :count',
+    'open' => 'Look at it',
+    'news_title' => 'Planned maintenance',
+    'news' => 'Work is planned for this server. It can be off during that time.',
+];

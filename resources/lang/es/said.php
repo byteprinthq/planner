@@ -1,0 +1,30 @@
+<?php
+
+// Mails, and the note of the extension News.
+return [
+    'subject_planned' => 'Trabajos previstos: :title',
+    'subject_moved' => 'Los trabajos previstos cambian de hora: :title',
+    'subject_off' => 'Trabajos previstos cancelados: :title',
+    'subject_over' => 'Trabajos previstos terminados: :title',
+    'subject_trouble' => 'Unos trabajos previstos te necesitan: :title',
+    'subject_waits' => 'Unos trabajos previstos te esperan: :title',
+    'subject_still' => 'Unos trabajos previstos siguen esperándote: :title',
+    'subject_still_quiet' => 'Unos trabajos previstos siguen esperándote: :title',
+    'subject_missed' => 'Unos trabajos previstos no han empezado: :title',
+    'subject_overlap' => 'Unos trabajos previstos no han empezado: :title',
+    'planned' => 'De :start hasta :end aproximadamente. El servidor puede estar apagado en ese tiempo.',
+    'moved' => 'Ahora es de :start hasta :end aproximadamente.',
+    'off' => 'No tienen lugar o se terminaron antes. Los servidores que habían parado se iniciaron de nuevo.',
+    'over' => 'Todo está hecho.',
+    'trouble' => 'No puede seguir por sí solo. La página muestra dónde está y qué puedes hacer.',
+    'waits' => 'Ha llegado al paso en el que te espera.',
+    'still' => 'Lleva un día esperando y sin ti no continúa.',
+    'still_quiet' => 'Lleva un día esperando y sin ti no continúa. Hasta entonces las programaciones de sus servidores quedan retenidas.',
+    'missed' => 'El panel no pudo empezarlos a su hora y ha pasado más de media hora. Tú decides si empiezan ahora.',
+    'overlap' => 'Otros trabajos en uno de estos servidores siguen en curso. Tú decides si empiezan cuando terminen.',
+    'servers' => 'Se trata de: :list',
+    'more' => 'Más servidores tuyos: :count',
+    'open' => 'Verlo',
+    'news_title' => 'Mantenimiento previsto',
+    'news' => 'Hay trabajos previstos para este servidor. Puede estar apagado en ese tiempo.',
+];

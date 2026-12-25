@@ -1,0 +1,30 @@
+<?php
+
+// Mails, and the note of the extension News.
+return [
+    'subject_planned' => 'Arbeiten sind geplant: :title',
+    'subject_moved' => 'Geplante Arbeiten haben eine andere Zeit: :title',
+    'subject_off' => 'Geplante Arbeiten wurden abgesagt: :title',
+    'subject_over' => 'Geplante Arbeiten sind vorbei: :title',
+    'subject_trouble' => 'Geplante Arbeiten brauchen dich: :title',
+    'subject_waits' => 'Geplante Arbeiten warten auf dich: :title',
+    'subject_still' => 'Geplante Arbeiten warten noch auf dich: :title',
+    'subject_still_quiet' => 'Geplante Arbeiten warten noch auf dich: :title',
+    'subject_missed' => 'Geplante Arbeiten haben nicht begonnen: :title',
+    'subject_overlap' => 'Geplante Arbeiten haben nicht begonnen: :title',
+    'planned' => 'Von :start bis etwa :end. In dieser Zeit kann der Server aus sein.',
+    'moved' => 'Jetzt von :start bis etwa :end.',
+    'off' => 'Sie finden nicht statt oder wurden früher beendet. Server, die dafür gestoppt wurden, laufen wieder an.',
+    'over' => 'Alles ist erledigt.',
+    'trouble' => 'Von selbst geht es nicht weiter. Auf der Seite siehst du, wo es steht und was du tun kannst.',
+    'waits' => 'Der Schritt ist erreicht, an dem auf dich gewartet wird.',
+    'still' => 'Seit einem Tag wird gewartet, ohne dich geht es nicht weiter.',
+    'still_quiet' => 'Seit einem Tag wird gewartet, ohne dich geht es nicht weiter. Bis dahin werden die Zeitpläne der Server zurückgehalten.',
+    'missed' => 'Das Panel konnte sie nicht zur geplanten Zeit beginnen, und mehr als eine halbe Stunde ist vergangen. Du entscheidest, ob sie jetzt beginnen.',
+    'overlap' => 'Andere Arbeiten an einem dieser Server laufen noch. Du entscheidest, ob sie danach beginnen.',
+    'servers' => 'Es geht um: :list',
+    'more' => 'Weitere Server von dir: :count',
+    'open' => 'Ansehen',
+    'news_title' => 'Geplante Wartung',
+    'news' => 'Für diesen Server sind Arbeiten geplant. In dieser Zeit kann er aus sein.',
+];

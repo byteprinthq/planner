@@ -1,0 +1,22 @@
+{
+  "id": "planner",
+  "name": "Planner",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "A calendar of everything that runs by itself on your servers, schedules in plain words, and planned maintenance from the warning to the check.",
+  "provider": "Planner\\PlannerProvider",
+  "autoload": { "Planner\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.3", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "plnr",
+    "screens": [
+      { "id": "main", "area": "server", "path": "planner", "permission": ["ext.planner.view"], "when": { "runtime": true }, "nav": { "label": "Planner", "icon": "calendar-range", "group": "Plans and alerts", "order": 43 } },
+      { "id": "owner", "area": "admin", "path": "planner", "nav": { "label": "Planner", "icon": "calendar-range", "group": "Servers", "order": 46 } }
+    ]
+  },
+  "keywords": ["calendar", "schedules", "cron", "maintenance", "ics"]
+}

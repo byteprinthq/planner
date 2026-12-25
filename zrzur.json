@@ -1,0 +1,4 @@
+{ "version": 1,
+  "kinds": [
+    { "id": "work", "group": "servers", "for": ["person"], "on": true, "mail": true },
+    { "id": "trouble", "group": "servers", "for": ["person"], "on": true, "mail": true } ] }
